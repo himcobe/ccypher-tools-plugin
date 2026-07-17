@@ -1,0 +1,10 @@
+{
+  "name": "ccypher-tools",
+  "version": "0.1.0",
+  "description": "30 custom-built tools across bug bounty (GraphQL/IDOR/CORS/subdomain-takeover), homelab pentest (SSTI, deserialization, auth/session, recon), and continuous attack-surface monitoring (ccypher-watch) wired into Claude Code as a single skill. All tools are your own Python/PowerShell scripts across three repos (bb-tools, Pentest-tools, ccypher-watch) -- no Docker, no third-party binaries. Runs each tool through the backend it actually needs: native Windows or WSL.",
+  "author": {
+    "name": "himcobe / CCypher Security"
+  },
+  "homepage": "https://github.com/himcobe/ccypher-tools-plugin",
+  "keywords": ["security", "pentest", "bug-bounty", "osint", "recon", "ccypher"]
+}

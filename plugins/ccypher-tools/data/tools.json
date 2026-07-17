@@ -1,0 +1,843 @@
+{
+  "generated_from": "manual curation, 2026-07-16 -- see each tool's git history for source of truth",
+  "tool_count": 30,
+  "tools": [
+    {
+      "id": "bb_tools.jwt_decode",
+      "title": "JWT Quick Decoder",
+      "category": "bug_bounty",
+      "description": "Paste any JWT, get all claims with expiry countdown.",
+      "script": "jwt_decode.py",
+      "example_usage": "python jwt_decode.py <token>",
+      "tags": [
+        "jwt",
+        "auth",
+        "decode"
+      ],
+      "capabilities": {
+        "interactive": true,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Interactive mode (no args) waits for stdin paste.",
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "bb_tools.graphql_enum",
+      "title": "GraphQL Schema Enumerator",
+      "category": "bug_bounty",
+      "description": "Probes field names via validation errors. Works even when introspection is disabled.",
+      "script": "graphql_enum.py",
+      "example_usage": "python graphql_enum.py https://target.com/graphql --cookie \"session=...\" --mutations -o results.json",
+      "tags": [
+        "graphql",
+        "recon",
+        "schema"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "bb_tools.idor_tester",
+      "title": "IDOR Session Manager (two-account)",
+      "category": "bug_bounty",
+      "description": "Store two account sessions, fire GraphQL/REST queries as either account, auto-detects expiry.",
+      "script": "idor_tester.py",
+      "example_usage": "python idor_tester.py idor <url> \"<query>\" --vars-a '{\"id\":\"A\"}' --vars-b '{\"id\":\"A\"}'",
+      "tags": [
+        "idor",
+        "access-control",
+        "graphql"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": true,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Different implementation from pentest_tools.idor_tester_curl -- this one is session-set-based, not cURL-file-based.",
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "bb_tools.bb_recon",
+      "title": "Bug Bounty Recon",
+      "category": "bug_bounty",
+      "description": "Finds GraphQL endpoints, detects WAF, mines JS bundles for operation names.",
+      "script": "bb_recon.py",
+      "example_usage": "python bb_recon.py target.com --js --cors -o recon.json",
+      "tags": [
+        "recon",
+        "graphql",
+        "waf",
+        "js-mining"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "bb_tools.ssrf_webhook_tester",
+      "title": "Webhook SSRF Prober",
+      "category": "bug_bounty",
+      "description": "Spins up a webhook.site catcher, fires internal/cloud-metadata payloads at a webhook-creation endpoint, confirms live delivery, cross-checks source IPs against a target's published IP allowlist.",
+      "script": "ssrf_webhook_tester.py",
+      "example_usage": "python ssrf_webhook_tester.py full https://target.com/api/v2/webhooks",
+      "tags": [
+        "ssrf",
+        "webhook",
+        "cloud-metadata"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "bb_tools.subdomain_takeover",
+      "title": "Subdomain Takeover Checker",
+      "category": "bug_bounty",
+      "description": "Finds dangling CNAMEs pointing at unclaimed third-party services (GitHub Pages, Heroku, S3, Azure, Shopify, Netlify, etc.) via dig + provider fingerprints.",
+      "script": "subdomain_takeover.py",
+      "example_usage": "python subdomain_takeover.py -i subdomains.txt -o results.json",
+      "tags": [
+        "subdomain",
+        "takeover",
+        "dns"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": true,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Needs `dig` -- not on native Windows PATH, use WSL backend override for this one tool.",
+      "repo": "bb-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "bb_tools.cors_scanner",
+      "title": "CORS Misconfiguration Scanner",
+      "category": "bug_bounty",
+      "description": "Sends a random evil Origin and the null origin at each URL, flags reflected/wildcard ACAO combined with Access-Control-Allow-Credentials: true.",
+      "script": "cors_scanner.py",
+      "example_usage": "python cors_scanner.py https://api.target.com/v1/data",
+      "tags": [
+        "cors",
+        "web"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "bb_tools.content_discovery",
+      "title": "Content/Directory Discovery",
+      "category": "bug_bounty",
+      "description": "ffuf/dirsearch-style path brute forcer with soft-404 baseline detection to cut false positives.",
+      "script": "content_discovery.py",
+      "example_usage": "python content_discovery.py https://target.com -o found.json",
+      "tags": [
+        "content-discovery",
+        "brute-force",
+        "web"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "bb_tools.security_headers",
+      "title": "Security Headers Scanner",
+      "category": "bug_bounty",
+      "description": "Checks for missing/weak HSTS, CSP, X-Frame-Options, etc. and cookie flags (HttpOnly/Secure/SameSite).",
+      "script": "security_headers.py",
+      "example_usage": "python security_headers.py https://target.com",
+      "tags": [
+        "headers",
+        "web",
+        "baseline"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "bb-tools",
+      "backend": "native",
+      "interpreter": "python"
+    },
+    {
+      "id": "pentest_tools.revgen",
+      "title": "Reverse Shell Generator",
+      "category": "homelab",
+      "description": "Generates ready-to-paste reverse shell payloads across bash/python/nc/php/perl.",
+      "script": "revgen.py",
+      "example_usage": "python3 revgen.py <attacker-ip> <port> --type python",
+      "tags": [
+        "reverse-shell",
+        "payload",
+        "rce"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.bruteforce",
+      "title": "HTTP Login Brute Forcer",
+      "category": "homelab",
+      "description": "Brute forces HTTP GET-based login forms by trying passwords from a wordlist and detecting failure strings.",
+      "script": "bruteforce.py",
+      "example_usage": "python3 bruteforce.py --cookie <PHPSESSID> --user admin --wordlist rockyou.txt",
+      "tags": [
+        "brute-force",
+        "login",
+        "auth"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.recon",
+      "title": "Subdomain/Port/Tech Recon",
+      "category": "homelab",
+      "description": "80-word subdomain brute force, port scan, and tech/CMS detection, threaded.",
+      "script": "recon.py",
+      "example_usage": "python3 recon.py target.com --all -o recon.json",
+      "tags": [
+        "recon",
+        "subdomain",
+        "port-scan",
+        "tech-detection"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Superseded for subdomain discovery by pentest_tools.subdomain_enum (CT logs + wildcard-aware) -- still useful for the port-scan/tech-detect phase.",
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.osint",
+      "title": "Username/Email OSINT",
+      "category": "homelab",
+      "description": "Username/email OSINT across 25 platforms.",
+      "script": "osint.py",
+      "example_usage": "python3 osint.py --username johndoe -o osint.json",
+      "tags": [
+        "osint",
+        "username",
+        "email"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.vulnscan",
+      "title": "Auto SQLi/XSS/LFI Scanner",
+      "category": "homelab",
+      "description": "Error-based and boolean-based SQLi, reflected XSS, and LFI scanner against URL query parameters.",
+      "script": "vulnscan.py",
+      "example_usage": "python3 vulnscan.py 'http://target.com/?id=1' --all -o results.json",
+      "tags": [
+        "sqli",
+        "xss",
+        "lfi",
+        "vuln-scan"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.report",
+      "title": "Pentest Report Generator",
+      "category": "homelab",
+      "description": "Professional PDF pentest report generator, color-coded severity, remediation steps.",
+      "script": "report.py",
+      "example_usage": "python3 report.py findings.json -o report.pdf",
+      "tags": [
+        "report",
+        "pdf"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.idor_tester_curl",
+      "title": "IDOR Tester (cURL-driven)",
+      "category": "homelab",
+      "description": "Cross-account IDOR / access-control tester driven by a captured cURL request file with a FUZZ marker; signature/similarity diffing classifies VULNERABLE/BLOCKED/REVIEW.",
+      "script": "idor_tester.py",
+      "example_usage": "python3 idor_tester.py --req-a a.txt --my-id-a 100 --req-b b.txt --my-id-b 200",
+      "tags": [
+        "idor",
+        "access-control",
+        "curl-driven"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": true,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Different implementation from bb_tools.idor_tester -- this one replays a captured cURL command with FUZZ substitution instead of managing named sessions.",
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.ssti_deser_scan",
+      "title": "SSTI + Insecure Deserialization Scanner",
+      "category": "homelab",
+      "description": "Tests URL params for SSTI across 6 template engines (Jinja2/Twig, Freemarker, Smarty, Velocity, ERB, Mako) via randomized math probes, plus PHP unserialize() error detection and Java magic-bytes fingerprinting.",
+      "script": "ssti_deser_scan.py",
+      "example_usage": "python3 ssti_deser_scan.py 'http://target.com/?name=x' --all",
+      "tags": [
+        "ssti",
+        "deserialization",
+        "rce"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Verified live 2026-07-16 against a deliberately-vulnerable Flask/Jinja2 endpoint -- caught the real injection, zero false positives on the other 5 engines.",
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.subdomain_enum",
+      "title": "CT Log + Wildcard-Aware Subdomain Enum",
+      "category": "homelab",
+      "description": "Passive subdomain discovery via crt.sh certificate transparency logs, wildcard DNS detection, and zone transfer (AXFR) attempts against every nameserver -- upgrade over recon.py's plain wordlist brute force.",
+      "script": "subdomain_enum.py",
+      "example_usage": "python3 subdomain_enum.py target.com -o results.json",
+      "tags": [
+        "subdomain",
+        "dns",
+        "ct-logs",
+        "zone-transfer"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": true,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "crt.sh is a free community service and 502s/rate-limits fairly often -- tool degrades gracefully to wordlist-only when it does.",
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "pentest_tools.auth_session_tester",
+      "title": "Auth & Session Security Tester",
+      "category": "homelab",
+      "description": "Five subcommands for account-takeover testing: fixation (session ID survival across login), logout-reuse (session validity after logout), enum-user (username enumeration via response diffing), 2fa-probe (weak/hardcoded 2FA codes vs baseline), token-entropy (offline strength analysis, no requests made).",
+      "script": "auth_session_tester.py",
+      "example_usage": "python3 auth_session_tester.py fixation --pre-cookie \"PHPSESSID=a\" --post-cookie \"PHPSESSID=b\" --cookie-name PHPSESSID",
+      "tags": [
+        "auth",
+        "session",
+        "2fa",
+        "account-takeover"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Verified live 2026-07-16 against real DVWA (fixation, logout-reuse) and disposable Flask test apps (enum-user caught a username leak, 2fa-probe caught a hardcoded 000000 bypass). cURL templates need a real Content-Type header or form bodies won't parse server-side.",
+      "repo": "pentest-tools",
+      "backend": "wsl",
+      "interpreter": "python3"
+    },
+    {
+      "id": "ccypher_watch.watch",
+      "title": "External Attack-Surface Watch (single domain)",
+      "category": "monitoring",
+      "description": "Runs subdomain/port/tech/TLS-expiry recon against one domain, diffs against the last snapshot, prints severity-rated findings. First run establishes baseline.",
+      "script": "watch.py",
+      "repo": "ccypher-watch",
+      "backend": "wsl",
+      "interpreter": "python3",
+      "example_usage": "python3 watch.py example.com --report --email",
+      "tags": [
+        "monitoring",
+        "external",
+        "diff",
+        "tls"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": true,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Refuses to scan without a matching file at authorizations/<domain>.txt. Runs in the project's WSL venv (system Python is PEP-668-locked)."
+    },
+    {
+      "id": "ccypher_watch.run_all",
+      "title": "External Watch (multi-client, scheduled)",
+      "category": "monitoring",
+      "description": "Runs watch.py's pipeline across every entry in targets.json, routing each report to its own alert_email. Meant to run unattended on a scheduler.",
+      "script": "run_all.py",
+      "repo": "ccypher-watch",
+      "backend": "wsl",
+      "interpreter": "python3",
+      "example_usage": "python3 run_all.py --email",
+      "tags": [
+        "monitoring",
+        "external",
+        "multi-client",
+        "scheduled"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": true,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Live scheduled task on this machine: Windows Task Scheduler 'ccypher-watch-daily', 8am, wrapped through cmd.exe /c wsl.exe (direct wsl.exe registration crashes with STATUS_CONTROL_C_EXIT)."
+    },
+    {
+      "id": "ccypher_watch.internal_watch",
+      "title": "Internal LAN Watch (single client)",
+      "category": "monitoring",
+      "description": "nmap-based LAN host discovery + service/version scan, MAC-keyed diffing, static risk flags (Telnet/FTP/unauth Redis-Mongo-Elasticsearch). Manual/on-demand, not scheduled -- touches live client infrastructure directly.",
+      "script": "internal_watch.py",
+      "repo": "ccypher-watch",
+      "backend": "native-elevated",
+      "interpreter": "python",
+      "example_usage": "python internal_watch.py acme-corp 192.168.1.0/24 --report --email",
+      "tags": [
+        "monitoring",
+        "internal",
+        "lan",
+        "nmap"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": true,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": true,
+        "needs_dig": false,
+        "needs_nmap": true,
+        "own_lan_only": false
+      },
+      "notes": "Must run natively on Windows (elevated via UAC), not WSL -- WSL can't get MAC/vendor data (unprivileged nmap can't ARP-resolve, privileged full-range scans time out). Separate authorization file per client, keyed by exact CIDR."
+    },
+    {
+      "id": "ccypher_watch.internal_scanner",
+      "title": "Internal LAN Scanner (standalone)",
+      "category": "monitoring",
+      "description": "The scan-only half of internal_watch.py -- host discovery + service scan without the diff/report/email wrapper. Supports --dhcp-hostnames to enrich devices with names scraped from the router's own admin page.",
+      "script": "internal_scanner.py",
+      "repo": "ccypher-watch",
+      "backend": "native-elevated",
+      "interpreter": "python",
+      "example_usage": "python internal_scanner.py acme-corp 192.168.1.0/24 --dhcp-hostnames --router-url http://192.168.1.254",
+      "tags": [
+        "monitoring",
+        "internal",
+        "lan",
+        "nmap",
+        "dhcp"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": true,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": true,
+        "own_lan_only": false
+      },
+      "notes": "--dhcp-hostnames built against an AT&T BGW-series gateway's /cgi-bin/devices.ha; falls back silently to nmap-only hostnames on other routers."
+    },
+    {
+      "id": "ccypher_watch.diff_engine",
+      "title": "External Diff Engine (standalone)",
+      "category": "monitoring",
+      "description": "Compares any two external snapshot JSON files directly, without running a new scan.",
+      "script": "diff_engine.py",
+      "repo": "ccypher-watch",
+      "backend": "wsl",
+      "interpreter": "python3",
+      "example_usage": "python3 diff_engine.py snapshots/example.com/OLD.json snapshots/example.com/NEW.json",
+      "tags": [
+        "monitoring",
+        "diff",
+        "external"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      }
+    },
+    {
+      "id": "ccypher_watch.internal_diff_engine",
+      "title": "Internal Diff Engine (standalone)",
+      "category": "monitoring",
+      "description": "Compares any two internal (LAN) snapshot JSON files directly, device-keyed by MAC where available.",
+      "script": "internal_diff_engine.py",
+      "repo": "ccypher-watch",
+      "backend": "native",
+      "interpreter": "python",
+      "example_usage": "python internal_diff_engine.py snapshots/acme-corp/internal/OLD.json snapshots/acme-corp/internal/NEW.json",
+      "tags": [
+        "monitoring",
+        "diff",
+        "internal",
+        "lan"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      }
+    },
+    {
+      "id": "ccypher_watch.report_generator",
+      "title": "Plain-English Report Generator",
+      "category": "monitoring",
+      "description": "Turns two snapshots (or a snapshot diff) into a plain-English findings report via the Claude API.",
+      "script": "report_generator.py",
+      "repo": "ccypher-watch",
+      "backend": "wsl",
+      "interpreter": "python3",
+      "example_usage": "python3 report_generator.py snapshots/example.com/OLD.json snapshots/example.com/NEW.json",
+      "tags": [
+        "monitoring",
+        "report",
+        "claude-api"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Needs ANTHROPIC_API_KEY in .env. Its venv lives on the Windows-mounted /mnt/c path -- importing the anthropic SDK from there takes ~20-25s due to DrvFS per-file-access latency (confirmed via direct timing, not a hang) -- give it a longer timeout than other tools, not a shorter one."
+    },
+    {
+      "id": "ccypher_watch.dashboard",
+      "title": "Demo Dashboard",
+      "category": "monitoring",
+      "description": "Minimal Flask UI reading straight from snapshots/ -- shows every monitored target, open findings, current hosts/ports/tech/TLS, scan history. For demos/pitches, not production.",
+      "script": "dashboard/app.py",
+      "repo": "ccypher-watch",
+      "backend": "wsl",
+      "interpreter": "python3",
+      "example_usage": "python3 dashboard/app.py --port 8080 --host 0.0.0.0",
+      "tags": [
+        "monitoring",
+        "dashboard",
+        "demo"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": true,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Flask dev server -- fine for showing a prospective client, not for real multi-user use."
+    },
+    {
+      "id": "ccypher_watch.billing",
+      "title": "Client Billing Setup",
+      "category": "monitoring",
+      "description": "Creates/reuses the ccypher-watch Monitoring Stripe product + price, creates the customer, starts a subscription billed by emailed invoice (no card collected upfront).",
+      "script": "billing.py",
+      "repo": "ccypher-watch",
+      "backend": "wsl",
+      "interpreter": "python3",
+      "example_usage": "python3 billing.py client@example.com \"Client Business Name\" --amount 99",
+      "tags": [
+        "monitoring",
+        "billing",
+        "stripe"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Needs STRIPE_SECRET_KEY in .env -- test-mode key fine while validating the flow. Nothing charges without the client approving the emailed invoice."
+    },
+    {
+      "id": "ccypher_watch.wifi_bodyguard",
+      "title": "WiFi Bodyguard (own-LAN device kick)",
+      "category": "monitoring",
+      "description": "ARP-spoofs a chosen device on your own LAN to temporarily cut its network access (e.g. bump a congested guest/kid device). Restores real gateway MAC on Ctrl+C.",
+      "script": "wifi_bodyguard.py",
+      "repo": "ccypher-watch",
+      "backend": "native-elevated",
+      "interpreter": "python",
+      "example_usage": "python wifi_bodyguard.py",
+      "tags": [
+        "wifi",
+        "arp-spoof",
+        "own-lan"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": true,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": true,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": true
+      },
+      "notes": "OWN NETWORK ONLY -- see authorizations/home-network.internal.txt. Reuses internal_scanner.py's nmap discovery + dhcp_scraper.py's router names for device selection."
+    },
+    {
+      "id": "ccypher_watch.pc_check",
+      "title": "PC Security Check (native Windows)",
+      "category": "monitoring",
+      "description": "Native Windows equivalent of the Linux audit tool's checks -- Defender status, firewall, RDP exposure, startup programs, local admin accounts. Print-only, no JSON snapshot/diffing yet.",
+      "script": "pc_check.ps1",
+      "repo": "ccypher-watch",
+      "backend": "native-powershell",
+      "interpreter": "pwsh",
+      "example_usage": "pwsh pc_check.ps1",
+      "tags": [
+        "pc-security",
+        "windows",
+        "defender",
+        "firewall"
+      ],
+      "capabilities": {
+        "interactive": false,
+        "requires_elevation": false,
+        "requires_two_sessions": false,
+        "long_running": false,
+        "destructive": false,
+        "requires_authorization_file": false,
+        "needs_dig": false,
+        "needs_nmap": false,
+        "own_lan_only": false
+      },
+      "notes": "Most sections work unprivileged; some are more complete run elevated."
+    }
+  ]
+}

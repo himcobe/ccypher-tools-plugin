@@ -1,0 +1,19 @@
+{
+  "name": "ccypher-tools-marketplace",
+  "owner": {
+    "name": "himcobe"
+  },
+  "metadata": {
+    "description": "Claude Code plugin wiring up CCypher Security's own bug bounty, homelab, and attack-surface-monitoring tools.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ccypher-tools",
+      "source": "./plugins/ccypher-tools",
+      "description": "30 custom-built tools across bug bounty (GraphQL/IDOR/CORS/takeover), homelab pentest (SSTI, auth/session, recon), and continuous attack-surface monitoring (ccypher-watch) wired into Claude Code as a single skill. No Docker, no external tool installs -- these are your own Python scripts, run natively on Windows or via WSL depending on what each tool needs.",
+      "category": "security",
+      "tags": ["security", "pentest", "bug-bounty", "osint", "recon", "ccypher"]
+    }
+  ]
+}
