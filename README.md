@@ -1,3 +1,5 @@
+![ccypher-tools](assets/banner.png)
+
 # ccypher-tools — Claude Code plugin
 
 **30 of your own tools, one interface.** Wraps CCypher Security's real, hand-built arsenal — bug bounty tooling (`bb-tools`), homelab/pentest tooling (`Pentest-tools`), and a continuous attack-surface-monitoring product (`ccypher-watch`) — across three separate repos, into a single Claude Code skill.
